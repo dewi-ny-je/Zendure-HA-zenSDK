@@ -1,3 +1,12 @@
+apexcharts_card_templates:
+  v2:
+    layout: classic
+    header:
+      show: false
+      show_states: false
+      colorize_states: false
+    modern_tooltip:
+      enabled: false
 views:
   - type: sections
     max_columns: 3
@@ -75,28 +84,7 @@ views:
                 entity: input_select.zendure_operation_mode
                 state: Manual
           - type: custom:apexcharts-card
-            experimental:
-              hidden_by_default: true
-              color_threshold: true
-              brush: false
-            brush:
-              selection_span: 1d
-              apex_config:
-                grid:
-                  strokeDashArray: 0
-                  borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
-                  show: true
-                yaxis:
-                  show: false
-                xaxis:
-                  labels:
-                    show: false
-                  axisTicks:
-                    show: false
-                  axisBorder:
-                    color: color-mix(in srgb, var(--divider-color) 50%, transparent)
-                chart:
-                  height: 100
+            config_templates: v2
             cache: true
             update_interval: 15min
             stacked: true
@@ -154,7 +142,6 @@ views:
                     opacity: 0.5
                 yaxis_id: energy
                 show:
-                  in_brush: true
                   in_header: false
                   in_legend: true
               - entity: sensor.home_energy_meter_target
@@ -171,7 +158,6 @@ views:
                 float_precision: 0
                 yaxis_id: energy
                 show:
-                  in_brush: true
                   in_header: false
                   in_legend: true
               - entity: sensor.zendure_total_state_of_charge
@@ -242,11 +228,13 @@ views:
                 offsetX: 25
                 offsetY: 17
                 formatter: |
-                  EVAL:function(seriesName, opts) {
-                    // filter series die niet in de legenda moeten
-                    if(seriesName === "State Of Charge" || seriesName === "Leeg") return "";
-                    return seriesName;
-                  }
+                  [[[
+                    return function(seriesName, opts) {
+                      // filter series die niet in de legenda moeten
+                      if(seriesName === "State Of Charge" || seriesName === "Leeg") return "";
+                      return seriesName;
+                    };
+                  ]]]
               markers:
                 size: 0
                 hover:
@@ -256,28 +244,7 @@ views:
                 entity: input_select.zendure_operation_mode
                 state_not: Manual
           - type: custom:apexcharts-card
-            experimental:
-              hidden_by_default: true
-              color_threshold: true
-              brush: false
-            brush:
-              selection_span: 1d
-              apex_config:
-                grid:
-                  strokeDashArray: 0
-                  borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
-                  show: true
-                yaxis:
-                  show: false
-                xaxis:
-                  labels:
-                    show: false
-                  axisTicks:
-                    show: false
-                  axisBorder:
-                    color: color-mix(in srgb, var(--divider-color) 50%, transparent)
-                chart:
-                  height: 100
+            config_templates: v2
             cache: true
             update_interval: 15min
             stacked: true
@@ -335,7 +302,6 @@ views:
                     opacity: 0.5
                 yaxis_id: energy
                 show:
-                  in_brush: true
                   in_header: false
                   in_legend: true
               - entity: sensor.home_energy_meter_target
@@ -352,7 +318,6 @@ views:
                 float_precision: 0
                 yaxis_id: energy
                 show:
-                  in_brush: true
                   in_header: false
                   in_legend: true
               - entity: sensor.zendure_total_state_of_charge
@@ -423,11 +388,13 @@ views:
                 offsetX: 25
                 offsetY: 17
                 formatter: |
-                  EVAL:function(seriesName, opts) {
-                    // filter series die niet in de legenda moeten
-                    if(seriesName === "State Of Charge" || seriesName === "Leeg") return "";
-                    return seriesName;
-                  }
+                  [[[
+                    return function(seriesName, opts) {
+                      // filter series die niet in de legenda moeten
+                      if(seriesName === "State Of Charge" || seriesName === "Leeg") return "";
+                      return seriesName;
+                    };
+                  ]]]
               markers:
                 size: 0
                 hover:
@@ -437,9 +404,7 @@ views:
                 entity: input_select.zendure_operation_mode
                 state: Manual
           - type: custom:apexcharts-card
-            experimental:
-              hidden_by_default: true
-              color_threshold: true
+            config_templates: v2
             cache: false
             stacked: true
             update_interval: 5sec
@@ -564,11 +529,13 @@ views:
                 offsetX: 25
                 offsetY: 17
                 formatter: |
-                  EVAL:function(seriesName, opts) {
-                    // filter series die niet in de legenda moeten
-                    if(seriesName === "Leeg" || seriesName === "Leeg") return "";
-                    return seriesName;
-                  }
+                  [[[
+                    return function(seriesName, opts) {
+                      // filter series die niet in de legenda moeten
+                      if(seriesName === "Leeg" || seriesName === "Leeg") return "";
+                      return seriesName;
+                    };
+                  ]]]
               markers:
                 size: 0
                 hover:
@@ -621,28 +588,7 @@ views:
                 entity: input_boolean.dashboard_setting_show_pv
                 state: 'on'
           - type: custom:apexcharts-card
-            experimental:
-              hidden_by_default: true
-              color_threshold: true
-              brush: false
-            brush:
-              selection_span: 1d
-              apex_config:
-                grid:
-                  strokeDashArray: 0
-                  borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
-                  show: true
-                yaxis:
-                  show: false
-                xaxis:
-                  labels:
-                    show: false
-                  axisTicks:
-                    show: false
-                  axisBorder:
-                    color: color-mix(in srgb, var(--divider-color) 50%, transparent)
-                chart:
-                  height: 100
+            config_templates: v2
             cache: true
             update_interval: 15min
             stacked: true
@@ -668,7 +614,6 @@ views:
                 float_precision: 0
                 yaxis_id: energy
                 show:
-                  in_brush: true
                   in_header: false
                   in_legend: true
                 color_threshold:
@@ -702,7 +647,6 @@ views:
                 float_precision: 0
                 yaxis_id: energy
                 show:
-                  in_brush: true
                   in_header: false
                   in_legend: false
               - entity: sensor.zendure_power_pv_to_home
@@ -719,7 +663,6 @@ views:
                 float_precision: 0
                 yaxis_id: energy
                 show:
-                  in_brush: true
                   in_header: false
                   in_legend: false
             apex_config:
@@ -759,11 +702,13 @@ views:
                 offsetX: 25
                 offsetY: 17
                 formatter: |
-                  EVAL:function(seriesName, opts) {
-                    // filter series die niet in de legenda moeten
-                    if(seriesName === "To Battery" || seriesName === "To Home") return "";
-                    return seriesName;
-                  }
+                  [[[
+                    return function(seriesName, opts) {
+                      // filter series die niet in de legenda moeten
+                      if(seriesName === "To Battery" || seriesName === "To Home") return "";
+                      return seriesName;
+                    };
+                  ]]]
               markers:
                 size: 0
                 hover:
@@ -881,8 +826,7 @@ views:
                 entity: input_boolean.dashboard_setting_show_help
                 state: 'on'
           - type: custom:apexcharts-card
-            experimental:
-              hidden_by_default: true
+            config_templates: v2
             header:
               show: true
               title: ''
@@ -916,11 +860,13 @@ views:
                   show: false
                 'y':
                   formatter: |
-                    EVAL:function(value) {
-                      const h = Math.floor(value);
-                      const m = Math.round((value - h) * 60);
-                      return h + "h " + m + "m";
-                    }
+                    [[[
+                      return function(value) {
+                        const h = Math.floor(value);
+                        const m = Math.round((value - h) * 60);
+                        return h + "h " + m + "m";
+                      };
+                    ]]]
               grid:
                 show: true
                 borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
@@ -976,6 +922,7 @@ views:
                 tap_action:
                   action: more-info
           - type: custom:apexcharts-card
+            config_templates: v2
             header:
               show: true
               title: ''
@@ -1087,6 +1034,7 @@ views:
                 name: Expensive
                 state_content: name
           - type: custom:apexcharts-card
+            config_templates: v2
             update_interval: 1sec
             graph_span: 24h
             apex_config:
@@ -1109,7 +1057,9 @@ views:
                   show: false
                 'y':
                   formatter: |
-                    EVAL: (val) => `${val.toFixed(3)} €/kWh`
+                    [[[
+                      return (val) => `${val.toFixed(3)} €/kWh`;
+                    ]]]
               grid:
                 show: true
                 borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
@@ -1242,6 +1192,7 @@ views:
                 before: '24:00:00'
             badges: []
           - type: custom:apexcharts-card
+            config_templates: v2
             update_interval: 1sec
             graph_span: 24h
             apex_config:
@@ -1266,7 +1217,9 @@ views:
                   show: false
                 'y':
                   formatter: |
-                    EVAL: (val) => `${val.toFixed(3)} €/kWh`
+                    [[[
+                      return (val) => `${val.toFixed(3)} €/kWh`;
+                    ]]]
               grid:
                 show: true
                 borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
@@ -1487,6 +1440,7 @@ views:
                 entity: input_boolean.dashboard_setting_show_help
                 state: 'on'
           - type: custom:apexcharts-card
+            config_templates: v2
             stacked: true
             header:
               show: true
@@ -1592,9 +1546,7 @@ views:
                 entity: input_boolean.dashboard_setting_show_help
                 state: 'on'
           - type: custom:apexcharts-card
-            experimental:
-              hidden_by_default: true
-              color_threshold: true
+            config_templates: v2
             stacked: true
             header:
               show: true
@@ -1622,13 +1574,15 @@ views:
                   show: false
                 'y':
                   formatter: |
-                    function(value, { seriesIndex, w }) {
-                      const name = w.globals.seriesNames[seriesIndex];
-                      if (name === "Geen kalibratie") {
-                        return "";
-                      }
-                      return value;
-                    }
+                    [[[
+                      return function(value, { seriesIndex, w }) {
+                        const name = w.globals.seriesNames[seriesIndex];
+                        if (name === "No Calibration") {
+                          return "";
+                        }
+                        return value;
+                      };
+                    ]]]
               grid:
                 show: true
                 borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
@@ -1701,9 +1655,7 @@ views:
                 entity: input_boolean.dashboard_setting_show_help
                 state: 'on'
           - type: custom:apexcharts-card
-            experimental:
-              hidden_by_default: true
-              color_threshold: true
+            config_templates: v2
             header:
               show: true
               title: ''
@@ -2066,9 +2018,7 @@ views:
                 entity: input_boolean.dashboard_setting_show_help
                 state: 'on'
           - type: custom:apexcharts-card
-            experimental:
-              hidden_by_default: true
-              color_threshold: true
+            config_templates: v2
             update_interval: 5min
             header:
               show: true
@@ -2181,9 +2131,7 @@ views:
                 entity: input_boolean.dashboard_setting_show_help
                 state: 'on'
           - type: custom:apexcharts-card
-            experimental:
-              hidden_by_default: true
-              color_threshold: true
+            config_templates: v2
             update_interval: 5min
             header:
               show: true
@@ -2318,10 +2266,7 @@ views:
           - type: vertical-stack
             cards:
               - type: custom:apexcharts-card
-                experimental:
-                  hidden_by_default: true
-                  color_threshold: true
-                  brush: true
+                config_templates: v2
                 brush:
                   selection_span: 1d
                   apex_config:
@@ -2481,11 +2426,13 @@ views:
                     offsetX: 25
                     offsetY: 17
                     formatter: |
-                      EVAL:function(seriesName, opts) {
-                        // filter series die niet in de legenda moeten
-                        if(seriesName === "leeg" || seriesName === "P1 (NOM Doel)") return "";
-                        return seriesName;
-                      }
+                      [[[
+                        return function(seriesName, opts) {
+                          // filter series die niet in de legenda moeten
+                          if(seriesName === "leeg" || seriesName === "P1 (NOM Doel)") return "";
+                          return seriesName;
+                        };
+                      ]]]
                   markers:
                     size: 0
                     hover:
@@ -2508,10 +2455,7 @@ views:
           - type: vertical-stack
             cards:
               - type: custom:apexcharts-card
-                experimental:
-                  hidden_by_default: true
-                  color_threshold: true
-                  brush: true
+                config_templates: v2
                 brush:
                   selection_span: 1d
                   apex_config:
@@ -2987,10 +2931,10 @@ views:
             content: >-
               <ha-alert alert-type="info">Help text</ha-alert>If you have a
               dynamic contract, you can enter this under **Dynamic Nordpool
-              Sensor⚙️**. For example **sensor.nordpool_kwh_nl_eur_3_09_0**
-              from the Nordpool HACS integration, or a Frank Energie price
-              sensor such as **sensor.current_electricity_price** (the sensor
-              with the **prices** attribute).
+              Sensor⚙️**. For example **sensor.nordpool_kwh_nl_eur_3_09_0** from
+              the Nordpool HACS integration, or a Frank Energie price sensor
+              such as **sensor.current_electricity_price** (the sensor with the
+              **prices** attribute).
 
 
               Specify the minimum spread required to make use of charging and
